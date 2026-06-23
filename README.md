@@ -1,5 +1,3 @@
-# Scala-Project
-
 # Functional Programming in Scala 3 - Functional Graphs
 
 Welcome to the final project for your Functional Programming in Scala 3 class. This project is designed to assess your understanding and application of functional programming principles. The grading will be based on the proper behavior of the implementation, adherence to functional programming principles, test coverage, project organization and the quality and completeness of the documentation.
