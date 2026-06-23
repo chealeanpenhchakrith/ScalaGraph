@@ -1,0 +1,18 @@
+# Les fichiers de compilation de SBT (Le node_modules de Scala)
+target/
+**/target/
+
+# Les fichiers générés par les IDE (IntelliJ, VS Code, Metals)
+.idea/
+.metals/
+.bsp/
+.bloop/
+*.iml
+
+# Fichiers caches de SBT
+.history/
+.saved_cache/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
