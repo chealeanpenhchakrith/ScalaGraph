@@ -8,7 +8,7 @@ lazy val core = (project in file("core"))
     name := "scala-project-core",
     libraryDependencies ++= Seq(
       // zio-json est requis dans l'énoncé pour l'encodage/décodage
-      "dev.zio" %% "zio-json" % "2.0.3",
+      "dev.zio" %% "zio-json" % "0.6.2",
       // ScalaTest avec le style FlatSpec demandé
       "org.scalatest" %% "scalatest" % "3.2.18" % Test
     )
