@@ -2,6 +2,7 @@ package graphs
 
 /**
  * Implémentation d'un Graphe Non Orienté.
+ * @param adj Une Map (liste d'adjacence) qui associe chaque sommet à l'ensemble de ses arêtes sortantes.
  * Chaque connexion entre deux sommets est enregistrée de manière bidirectionnelle.
  */
 
@@ -28,7 +29,7 @@ case class UndirectedGraph[V](adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
         val edgesBack = adj.getOrElse(to, Set.empty) + back
 
         // Étape 4 : On met à jour notre Map en y injectant les deux nouveaux ensembles
-        val updatedAdj: UndirectedGraph[V] = adj + (from -> edgesGo) + (to -> edgesBack)
+        val updatedAdj = adj + (from -> edgesGo) + (to -> edgesBack)
 
         // Etape 5 : On retourne une nouvelle instance de graphe non orienté avec la Map mise à jour
         UndirectedGraph(updatedAdj)
@@ -43,14 +44,14 @@ case class UndirectedGraph[V](adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
         val edgesBack = adj.getOrElse(to, Set.empty).filterNot(_.to == from)
 
         // Étape 3 : On met à jour notre Map en y injectant les deux nouveaux ensembles
-        val updatedAdj: UndirectedGraph[V] = adj + (from -> edgesGo) + (to -> edgesBack)
+        val updatedAdj = adj + (from -> edgesGo) + (to -> edgesBack)
 
         // Etape 4 : On retourne une nouvelle instance de graphe non orienté avec la Map mise à jour
         UndirectedGraph(updatedAdj)
     }
+}
 
-    // Objet compagnon pour initialiser facilement un graphe non oriente vide
+  // Objet compagnon pour initialiser facilement un graphe non orienté vide
     object UndirectedGraph {
         def empty[V]: UndirectedGraph[V] = UndirectedGraph(Map.empty[V, Set[Edge[V]]])
     }
-}
