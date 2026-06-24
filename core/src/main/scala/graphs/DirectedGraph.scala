@@ -8,9 +8,9 @@ package graphs
 case class DirectedGraph[V](adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
     // 1. Obtenir tous les sommets
     override def vertices: Set[V] = {
-        val sommetsDeparts = adj.keySet
-        val sommetsArrivees = adj.values.flatten.map(_.to).toSet
-        sommetsDeparts ++ sommetsArrivees
+        val startVertices = adj.keySet
+        val endVertices = adj.values.flatten.map(_.to).toSet
+        startVertices ++ endVertices
     }
 
     // 2. Obtenir toutes les arêtes
@@ -25,21 +25,21 @@ case class DirectedGraph[V](adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
 
     // 4. Ajouter une arête
     override def addEdge(from: V, to: V, weight: Double): DirectedGraph[V] = {
-        val nouvelleArete = Edge(from, to, weight)
-        val aretesExistantes =adj.getOrElse(from, Set.empty)
-        val nouvellesAretes = aretesExistantes + nouvelleArete
-        DirectedGraph(adj +(from -> nouvellesAretes))
+        val newEdge = Edge(from, to, weight)
+        val existingEdges = adj.getOrElse(from, Set.empty)
+        val newEdges = existingEdges + newEdge
+        DirectedGraph(adj +(from -> newEdges))
     }
 
     // 5. Supprimer une arête
     override def removeEdge(from: V, to: V): DirectedGraph[V] = {
-        val aretesExistantes = adj.getOrElse(from, Set.empty)
-        val aretesRestantes = aretesExistantes.filterNot(_.to == to)
-        DirectedGraph(adj + (from -> aretesRestantes))
+        val existingEdges = adj.getOrElse(from, Set.empty)
+        val remainingEdges = existingEdges.filterNot(_.to == to)
+        DirectedGraph(adj + (from -> remainingEdges))
     }   
 }
 
-// Objet compagnon pour initialiser facilement un graphe vide
+// Objet compagnon pour initialiser facilement un graphe orienté vide
 object DirectedGraph {
     def empty[V]: DirectedGraph[V] = DirectedGraph(Map.empty[V, Set[Edge[V]]])
 }
