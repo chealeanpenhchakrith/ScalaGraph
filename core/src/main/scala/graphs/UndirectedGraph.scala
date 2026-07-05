@@ -1,12 +1,12 @@
 package graphs
-
+import zio.json._
 /**
  * Implémentation d'un Graphe Non Orienté.
  * @param adj Une Map (liste d'adjacence) qui associe chaque sommet à l'ensemble de ses arêtes sortantes.
  * Chaque connexion entre deux sommets est enregistrée de manière bidirectionnelle.
  */
 
-case class UndirectedGraph[V](adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
+case class UndirectedGraph[V](override val adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
     // 1. Obtenir tous les sommets
     override def vertices: Set[V] = adj.keySet
 
@@ -54,4 +54,8 @@ case class UndirectedGraph[V](adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
   // Objet compagnon pour initialiser facilement un graphe non orienté vide
     object UndirectedGraph {
         def empty[V]: UndirectedGraph[V] = UndirectedGraph(Map.empty[V, Set[Edge[V]]])
+
+        // Montre comment ZIO doit encoder/decoder le graphe via la Map 'adj'
+        implicit def encoder[V: JsonEncoder]: JsonEncoder[UndirectedGraph[V]] = JsonEncoder[Map[V, Set[Edge[V]]]].contramap(_.adj)
+        implicit def decoder[V: JsonDecoder]: JsonDecoder[Map[V, Set[Edge[V]]]] = JsonDecoder[Map[V, Set[Edge[V]]]].map(UndirectedGraph(_))
     }

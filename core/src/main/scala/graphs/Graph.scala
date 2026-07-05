@@ -1,4 +1,5 @@
 package graphs
+import zio.json._
 
 /**
  * Représentation d'une arête pondérée.
@@ -8,6 +9,14 @@ package graphs
  * @tparam V    Le type générique des sommets (ex: String, Int).
  */
 case class Edge[V](from: V, to: V, weight: Double)
+
+object Edge {
+  // Génère automatiquement l'encodeur pour convertir un Edge[V] en texte JSON
+  implicit def encoder[V: JsonEncoder]: JsonEncoder[Edge[V]] = DeriveJsonEncoder.gen[Edge[V]]
+
+  // Génère automatiquement le décodeur pour reconstruire un Edge[V] depuis du texte JSON
+  implicit def decoder[V: JsonDecoder]: JsonDecoder[Edge[V]] = DeriveJsonDecoder.gen[Edge[V]]
+}
 
 /**
  * L'interface (trait) globale qui définit le contrat pour tous nos types de graphes.
@@ -44,4 +53,7 @@ trait Graph[V] {
    * Retourne également une NOUVELLE instance de graphe.
    */
   def removeEdge(from: V, to: V): Graph[V]
+
+  // Accès aux données du graphes pour traduire le graph en texte
+  def adj: Map[V, Set[Edge[V]]]
 }

@@ -1,11 +1,12 @@
 package graphs
+import zio.json._
 
 /**
  * Implémentation d'un Graphe Orienté (Digraph).
  * @param adj Une Map (liste d'adjacence) qui associe chaque sommet à l'ensemble de ses arêtes sortantes.
  */
 
-case class DirectedGraph[V](adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
+case class DirectedGraph[V](override val adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
     // 1. Obtenir tous les sommets
     override def vertices: Set[V] = {
         val startVertices = adj.keySet
@@ -42,4 +43,8 @@ case class DirectedGraph[V](adj: Map[V, Set[Edge[V]]]) extends Graph[V] {
 // Objet compagnon pour initialiser facilement un graphe orienté vide
 object DirectedGraph {
     def empty[V]: DirectedGraph[V] = DirectedGraph(Map.empty[V, Set[Edge[V]]])
+
+    // Montre comment ZIO doit encoder/decoder le graphe via la Map 'adj'
+    implicit def encoder[V: JsonEncoder]: JsonEncoder[DirectedGraph[V]] = JsonEncoder[Map[V, Set[Edge[V]]]].contramap(_.adj)
+    implicit def decoder[V: JsonDecoder]: JsonDecoder[Map[V, Set[Edge[V]]]] = JsonDecoder[Map[V, Set[Edge[V]]]].map(DirectedGraph(_))
 }
