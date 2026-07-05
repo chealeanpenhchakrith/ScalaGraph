@@ -1,18 +1,10 @@
 package graphs
 import zio.json._
-
-// On importe les classes nécessaires pour écrire nos tests unitaires avec ScalaTest
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
-/**
- * La spécification de notre UndirectedGraph utilisant ScalaTest.
- * AnyFunSuite permet d'écrire des blocs "X should Y".
- * Matchers permet d'écrire des vérifications super lisibles avec "shouldBe".
- */
-
 class UndirectedGraphSpec extends AnyFlatSpec with Matchers {
-
+  // Test du comportement initial du graphe
   "An UndirectedGraph (empty)" should "have no vertices and no edges" in {
     val grapheVide = UndirectedGraph.empty[String]
     
@@ -20,6 +12,7 @@ class UndirectedGraphSpec extends AnyFlatSpec with Matchers {
     grapheVide.edges shouldBe Set.empty
   }
 
+  // Test de l'ajout d'arrête
   "An UndirectedGraph" should "automatically create both forward and backward edges when added" in {
     val g0 = UndirectedGraph.empty[String]
     val g1 = g0.addEdge("Paris", "Lyon", 400.0)
@@ -34,6 +27,7 @@ class UndirectedGraphSpec extends AnyFlatSpec with Matchers {
     g1.neighbors("Lyon") shouldBe Set(Edge("Lyon", "Paris", 400.0))
   }
 
+  // Test de la supression d'une arrête
   it should "remove both forward and backward edges at the same time" in {
     val g = UndirectedGraph.empty[String]
       .addEdge("Paris", "Lyon", 400.0)
@@ -45,14 +39,15 @@ class UndirectedGraphSpec extends AnyFlatSpec with Matchers {
     gModifie.neighbors("Lyon") shouldBe Set.empty
   }
 
+  // Test de la sérialisation et désérialisation JSON avec zio-json
   "An UndirectedGraph" should "be successfully serialized to JSON and deserialized back" in {
 
     val graph = UndirectedGraph.empty[String].addEdge("Paris", "Lyon", 400.0)
 
-    // Conversion de l'objet en texte JSON
+    // Conversion de l'objet en json
     val jsonText = graph.toJson
 
-    // Reconstruction du graphe à partir du texte
+    // Reconstruction du graphe à partir du json
     val decodedGraphResult = jsonText.fromJson[UndirectedGraph[String]]
 
     // Vérifications

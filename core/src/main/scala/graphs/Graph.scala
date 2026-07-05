@@ -1,4 +1,5 @@
 package graphs
+
 import zio.json._
 
 /**
@@ -13,8 +14,7 @@ case class Edge[V](from: V, to: V, weight: Double)
 object Edge {
   // Génère automatiquement l'encodeur pour convertir un Edge[V] en texte JSON
   implicit def encoder[V: JsonEncoder]: JsonEncoder[Edge[V]] = DeriveJsonEncoder.gen[Edge[V]]
-
-  // Génère automatiquement le décodeur pour reconstruire un Edge[V] depuis du texte JSON
+  
   implicit def decoder[V: JsonDecoder]: JsonDecoder[Edge[V]] = DeriveJsonDecoder.gen[Edge[V]]
 }
 
@@ -54,6 +54,6 @@ trait Graph[V] {
    */
   def removeEdge(from: V, to: V): Graph[V]
 
-  // Accès aux données du graphes pour traduire le graph en texte
+  // Accès aux données du graphes pour traduire le graph en json
   def adj: Map[V, Set[Edge[V]]]
 }

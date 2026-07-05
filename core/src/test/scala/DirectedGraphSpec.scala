@@ -1,18 +1,10 @@
 package graphs
 import zio.json._
-
-// On importe les classes nécessaires pour écrire nos tests unitaires avec ScalaTest
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
-
-/**
- * La spécification de notre DirectedGraph utilisant ScalaTest.
- * AnyFunSuite permet d'écrire des blocs "X should Y".
- * Matchers permet d'écrire des vérifications super lisibles avec "shouldBe".
- */
-
 class DirectedGraphSpec extends AnyFlatSpec with Matchers {
 
+  // Test du comportement initial du graphe
   "A DirectedGraph (empty)" should "have no vertices and no edges" in {
     val grapheVide = DirectedGraph.empty[String]
     
@@ -20,6 +12,7 @@ class DirectedGraphSpec extends AnyFlatSpec with Matchers {
     grapheVide.edges shouldBe Set.empty
   }
 
+  // Test de l'ajout d'arrête et de la directivité
   "A DirectedGraph" should "properly update vertices, edges and neighbors when an edge is added" in {
     val g0 = DirectedGraph.empty[String]
     val g1 = g0.addEdge("Paris", "Lyon", 400.0)
@@ -31,7 +24,7 @@ class DirectedGraphSpec extends AnyFlatSpec with Matchers {
     g1.neighbors("Lyon") shouldBe Set.empty
   }
 
-// Référence à la précédente initialisation de DirectedGraph
+  // Test de la supression d'une arête
   it should "properly clean up the graph when an edge is removed" in {
     val g = DirectedGraph.empty[String]
       .addEdge("Paris", "Lyon", 400.0)
@@ -42,13 +35,14 @@ class DirectedGraphSpec extends AnyFlatSpec with Matchers {
     gModifie.neighbors("Paris") shouldBe Set(Edge("Paris", "Lille", 220.0))
   }
 
+  // Test de la sérialisation et désérialisation JSON avec zio-json
   "A DirectedGraph" should "be successfully serialized to JSON and deserialized back" in {
     val graph = DirectedGraph.empty[String].addEdge("Paris", "Lyon", 400.0)
 
-    // Conversion de l'objet en texte JSON
+    // Conversion de l'objet en json
     val jsonText = graph.toJson
 
-    // Reconstruction du graphe à partir du texte
+    // Reconstruction du graphe à partir du json
     val decodedGraphResult = jsonText.fromJson[DirectedGraph[String]]
 
     // Vérifications
