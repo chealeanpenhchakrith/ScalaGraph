@@ -45,6 +45,6 @@ object DirectedGraph {
     def empty[V]: DirectedGraph[V] = DirectedGraph(Map.empty[V, Set[Edge[V]]])
 
     // Montre comment ZIO doit encoder/decoder le graphe via la Map 'adj'
-    implicit def encoder[V: JsonEncoder]: JsonEncoder[DirectedGraph[V]] = JsonEncoder[Map[V, Set[Edge[V]]]].contramap(_.adj)
-    implicit def decoder[V: JsonDecoder]: JsonDecoder[Map[V, Set[Edge[V]]]] = JsonDecoder[Map[V, Set[Edge[V]]]].map(DirectedGraph(_))
+    implicit def encoder[V: JsonEncoder: JsonFieldEncoder]: JsonEncoder[DirectedGraph[V]] = JsonEncoder[Map[V, Set[Edge[V]]]].contramap(_.adj)
+    implicit def decoder[V: JsonDecoder: JsonFieldDecoder]: JsonDecoder[DirectedGraph[V]] = JsonDecoder[Map[V, Set[Edge[V]]]].map(DirectedGraph(_))
 }

@@ -56,6 +56,6 @@ case class UndirectedGraph[V](override val adj: Map[V, Set[Edge[V]]]) extends Gr
         def empty[V]: UndirectedGraph[V] = UndirectedGraph(Map.empty[V, Set[Edge[V]]])
 
         // Montre comment ZIO doit encoder/decoder le graphe via la Map 'adj'
-        implicit def encoder[V: JsonEncoder]: JsonEncoder[UndirectedGraph[V]] = JsonEncoder[Map[V, Set[Edge[V]]]].contramap(_.adj)
-        implicit def decoder[V: JsonDecoder]: JsonDecoder[Map[V, Set[Edge[V]]]] = JsonDecoder[Map[V, Set[Edge[V]]]].map(UndirectedGraph(_))
+        implicit def encoder[V: JsonEncoder: JsonFieldEncoder]: JsonEncoder[UndirectedGraph[V]] = JsonEncoder[Map[V, Set[Edge[V]]]].contramap(_.adj)
+        implicit def decoder[V: JsonDecoder: JsonFieldDecoder]: JsonDecoder[UndirectedGraph[V]] = JsonDecoder[Map[V, Set[Edge[V]]]].map(UndirectedGraph(_))
     }
