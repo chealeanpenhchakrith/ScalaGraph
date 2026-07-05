@@ -1,4 +1,5 @@
 package graphs
+import zio.json._
 
 // On importe les classes nécessaires pour écrire nos tests unitaires avec ScalaTest
 import org.scalatest.flatspec.AnyFlatSpec
@@ -43,4 +44,27 @@ class UndirectedGraphSpec extends AnyFlatSpec with Matchers {
     gModifie.neighbors("Paris") shouldBe Set(Edge("Paris", "Lille", 220.0))
     gModifie.neighbors("Lyon") shouldBe Set.empty
   }
+
+  "An UndirectedGraph" should "be successfully serialized to JSON and deserialized back" in {
+
+    val graph = UndirectedGraph.empty[String].addEdge("Paris", "Lyon", 400.0)
+
+    // Conversion de l'objet en texte JSON
+    val jsonText = graph.toJson
+
+    // Reconstruction du graphe à partir du texte
+    val decodedGraphResult = jsonText.fromJson[UndirectedGraph[String]]
+
+    // Vérifications
+    decodedGraphResult.isRight shouldBe true
+    
+    val decodedGraph = decodedGraphResult.toOption.get
+    decodedGraph.vertices shouldBe graph.vertices
+    
+    decodedGraph.edges shouldBe Set(
+      Edge("Paris", "Lyon", 400.0),
+      Edge("Lyon", "Paris", 400.0)
+    )
+  }
+
 }
