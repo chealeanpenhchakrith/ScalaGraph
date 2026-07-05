@@ -1,25 +1,25 @@
 package graphs
 
 // On importe les classes nécessaires pour écrire nos tests unitaires avec ScalaTest
-import org.scalatest.funsuite.AnyFunSuite
+import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
 /**
  * La spécification de notre DirectedGraph utilisant ScalaTest.
- * AnyFunSuite permet d'écrire des blocs "test(...)".
+ * AnyFunSuite permet d'écrire des blocs "X should Y".
  * Matchers permet d'écrire des vérifications super lisibles avec "shouldBe".
  */
 
-class DirectedGraphSpec extends AnyFunSuite with Matchers {
+class DirectedGraphSpec extends AnyFlatSpec with Matchers {
 
-  test("Un graphe vide ne doit avoir ni sommets ni arêtes") {
+  "A DirectedGraph (empty)" should "have no vertices and no edges" in {
     val grapheVide = DirectedGraph.empty[String]
     
     grapheVide.vertices shouldBe Set.empty
     grapheVide.edges shouldBe Set.empty
   }
 
-  test("Ajouter une arête doit mettre à jour les sommets, les arêtes et les voisins") {
+  "A DirectedGraph" should "properly update vertices, edges and neighbors when an edge is added" in {
     val g0 = DirectedGraph.empty[String]
     val g1 = g0.addEdge("Paris", "Lyon", 400.0)
 
@@ -30,7 +30,8 @@ class DirectedGraphSpec extends AnyFunSuite with Matchers {
     g1.neighbors("Lyon") shouldBe Set.empty
   }
 
-  test("Supprimer une arête doit correctement nettoyer le graphe") {
+// Référence à la précédente initialisation de DirectedGraph
+  it should "properly clean up the graph when an edge is removed" in {
     val g = DirectedGraph.empty[String]
       .addEdge("Paris", "Lyon", 400.0)
       .addEdge("Paris", "Lille", 220.0)
