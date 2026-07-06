@@ -122,4 +122,59 @@ class GraphOperationsSpec extends AnyFlatSpec with Matchers {
 
     result shouldBe true
   }
+
+  "GraphOperations.dijkstra" should "compute shortest distances from the start vertex" in {
+    val graph = Map(
+      "A" -> Set(("B", 2.0), ("C", 5.0)),
+      "B" -> Set(("C", 1.0)),
+      "C" -> Set.empty[(String, Double)]
+    )
+
+    val result = GraphOperations.dijkstra("A")(vertex => graph.getOrElse(vertex, Set.empty))
+
+    result shouldBe Map(
+      "A" -> 0.0,
+      "B" -> 2.0,
+      "C" -> 3.0
+    )
+  }
+
+  it should "choose a shorter indirect path over a longer direct path" in {
+    val graph = Map(
+      "A" -> Set(("B", 10.0), ("C", 1.0)),
+      "C" -> Set(("B", 2.0)),
+      "B" -> Set.empty[(String, Double)]
+    )
+
+    val result = GraphOperations.dijkstra("A")(vertex => graph.getOrElse(vertex, Set.empty))
+
+    result("B") shouldBe 3.0
+  }
+
+  it should "not include unreachable vertices in the result" in {
+    val graph = Map(
+      "A" -> Set(("B", 2.0)),
+      "B" -> Set.empty[(String, Double)],
+      "C" -> Set(("D", 1.0)),
+      "D" -> Set.empty[(String, Double)]
+    )
+
+    val result = GraphOperations.dijkstra("A")(vertex => graph.getOrElse(vertex, Set.empty))
+
+    result shouldBe Map(
+      "A" -> 0.0,
+      "B" -> 2.0
+    )
+  }
+
+  it should "reject negative edge weights" in {
+    val graph = Map(
+      "A" -> Set(("B", -1.0)),
+      "B" -> Set.empty[(String, Double)]
+    )
+
+    an[IllegalArgumentException] should be thrownBy {
+      GraphOperations.dijkstra("A")(vertex => graph.getOrElse(vertex, Set.empty))
+    }
+  }
 }
