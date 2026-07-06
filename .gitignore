@@ -16,3 +16,6 @@ target/
 # Fichiers système
 .DS_Store
 Thumbs.db
+
+# Local planning notes
+PART2_IMPLEMENTATION_PLAN.md
