@@ -1,6 +1,7 @@
 package graphs
 
 import scala.annotation.tailrec
+import scala.collection.immutable.Queue
 
 object GraphOperations {
 
@@ -19,7 +20,20 @@ object GraphOperations {
     loop(List(start), Set.empty, List.empty)
   }
 
-  def bfs[V](start: V)(neighbors: V => Set[V]): List[V] = ???
+  def bfs[V](start: V)(neighbors: V => Set[V]): List[V] = {
+    @tailrec
+    def loop(queue: Queue[V], visited: Set[V], order: List[V]): List[V] =
+      queue.dequeueOption match {
+        case None => order.reverse
+        case Some((vertex, remainingQueue)) if visited.contains(vertex) =>
+          loop(remainingQueue, visited, order)
+        case Some((vertex, remainingQueue)) =>
+          val nextVertices = neighbors(vertex).filterNot(visited.contains)
+          loop(remainingQueue.enqueueAll(nextVertices), visited + vertex, vertex :: order)
+      }
+
+    loop(Queue(start), Set.empty, List.empty)
+  }
 
   def hasCycle[V](vertices: Set[V])(neighbors: V => Set[V]): Boolean = ???
 
