@@ -69,5 +69,38 @@ object GraphOperations {
     loop(vertices.toList, List.empty, Set.empty, Set.empty)
   }
 
-  def dijkstra[V](start: V)(neighbors: V => Set[(V, Double)]): Map[V, Double] = ???
+  def dijkstra[V](start: V)(neighbors: V => Set[(V, Double)]): Map[V, Double] = {
+    def enqueue(queue: List[(V, Double)], item: (V, Double)): List[(V, Double)] =
+      (item :: queue).sortBy(_._2)
+
+    @tailrec
+    def loop(
+        queue: List[(V, Double)],
+        distances: Map[V, Double],
+        visited: Set[V]
+    ): Map[V, Double] =
+      queue match {
+        case Nil => distances
+        case (vertex, _) :: remainingQueue if visited.contains(vertex) =>
+          loop(remainingQueue, distances, visited)
+        case (vertex, currentDistance) :: remainingQueue =>
+          val updates = neighbors(vertex).foldLeft((remainingQueue, distances)) {
+            case (_, (_, weight)) if weight < 0 =>
+              throw new IllegalArgumentException("Dijkstra does not support negative edge weights")
+            case ((nextQueue, nextDistances), (nextVertex, weight)) =>
+              val newDistance = currentDistance + weight
+              val existingDistance = nextDistances.getOrElse(nextVertex, Double.PositiveInfinity)
+
+              if (newDistance < existingDistance)
+                (enqueue(nextQueue, (nextVertex, newDistance)), nextDistances + (nextVertex -> newDistance))
+              else
+                (nextQueue, nextDistances)
+          }
+
+          val (updatedQueue, updatedDistances) = updates
+          loop(updatedQueue, updatedDistances, visited + vertex)
+      }
+
+    loop(List((start, 0.0)), Map(start -> 0.0), Set.empty)
+  }
 }
