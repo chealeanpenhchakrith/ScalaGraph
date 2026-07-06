@@ -35,7 +35,39 @@ object GraphOperations {
     loop(Queue(start), Set.empty, List.empty)
   }
 
-  def hasCycle[V](vertices: Set[V])(neighbors: V => Set[V]): Boolean = ???
+  def hasCycle[V](vertices: Set[V])(neighbors: V => Set[V]): Boolean = {
+    @tailrec
+    def loop(
+        remainingRoots: List[V],
+        stack: List[(V, Boolean)],
+        visiting: Set[V],
+        visited: Set[V]
+    ): Boolean =
+      stack match {
+        case Nil =>
+          remainingRoots.dropWhile(visited.contains) match {
+            case Nil => false
+            case root :: otherRoots =>
+              loop(otherRoots, List((root, false)), visiting, visited)
+          }
+        case (vertex, true) :: remainingStack =>
+          loop(remainingRoots, remainingStack, visiting - vertex, visited + vertex)
+        case (vertex, false) :: _ if visiting.contains(vertex) =>
+          true
+        case (vertex, false) :: remainingStack if visited.contains(vertex) =>
+          loop(remainingRoots, remainingStack, visiting, visited)
+        case (vertex, false) :: remainingStack =>
+          val nextVertices = neighbors(vertex).toList.map(next => (next, false))
+          loop(
+            remainingRoots,
+            nextVertices ++ ((vertex, true) :: remainingStack),
+            visiting + vertex,
+            visited
+          )
+      }
+
+    loop(vertices.toList, List.empty, Set.empty, Set.empty)
+  }
 
   def dijkstra[V](start: V)(neighbors: V => Set[(V, Double)]): Map[V, Double] = ???
 }

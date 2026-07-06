@@ -84,4 +84,42 @@ class GraphOperationsSpec extends AnyFlatSpec with Matchers {
     result.toSet shouldBe Set("A", "B", "C")
     result should have size 3
   }
+
+  "GraphOperations.hasCycle" should "return false for a directed acyclic graph" in {
+    val graph = Map(
+      "A" -> Set("B", "C"),
+      "B" -> Set("D"),
+      "C" -> Set.empty[String],
+      "D" -> Set.empty[String]
+    )
+
+    val result = GraphOperations.hasCycle(graph.keySet)(vertex => graph.getOrElse(vertex, Set.empty))
+
+    result shouldBe false
+  }
+
+  it should "return true for a directed graph with a cycle" in {
+    val graph = Map(
+      "A" -> Set("B"),
+      "B" -> Set("C"),
+      "C" -> Set("A")
+    )
+
+    val result = GraphOperations.hasCycle(graph.keySet)(vertex => graph.getOrElse(vertex, Set.empty))
+
+    result shouldBe true
+  }
+
+  it should "detect a cycle in a disconnected graph component" in {
+    val graph = Map(
+      "A" -> Set("B"),
+      "B" -> Set.empty[String],
+      "C" -> Set("D"),
+      "D" -> Set("C")
+    )
+
+    val result = GraphOperations.hasCycle(graph.keySet)(vertex => graph.getOrElse(vertex, Set.empty))
+
+    result shouldBe true
+  }
 }
