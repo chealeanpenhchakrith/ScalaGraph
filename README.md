@@ -99,7 +99,7 @@ from itself).
 
 #### Dijkstra's Algorithm
 
-Dijkstra’s algorithm is used for finding the shortest path from a single source vertex to all other vertices in a
+Dijkstra's algorithm is used for finding the shortest path from a single source vertex to all other vertices in a
 weighted graph with non-negative weights.
 
 - **Task**: Implement and test Dijkstra's algorithm for shortest paths.
@@ -153,3 +153,40 @@ Your README should be comprehensive and include:
 **Project Deadline: Wednesday, 8 July 2026**
 
 Good luck with your project! If you have any questions, please don't hesitate to ask.
+
+## Partie 3 - Application ZIO 2
+
+Le sous-projet `app` contient une application terminal interactive basée sur ZIO 2.
+Elle réutilise le sous-projet `core` pour manipuler un graphe orienté représentant un réseau ferroviaire européen. Les sommets sont des villes et les poids des arêtes représentent des durées approximatives en heures(h).
+
+### Lancer l'application
+
+Depuis la racine du projet :
+
+```powershell
+cd C:\Users\azoui\Documents\ScalaProject2\ScalaGraph
+chcp 65001
+$env:COURSIER_CACHE='C:\Users\azoui\Documents\ScalaProject2\ScalaGraph\.coursier-cache'
+$env:COURSIER_CONFIG_DIR='C:\Users\azoui\Documents\ScalaProject2\ScalaGraph\.coursier-config'
+$env:SCALA_CLI_CONFIG='C:\Users\azoui\Documents\ScalaProject2\ScalaGraph\.scala-cli\config.json'
+sbt --server --no-colors --supershell=false app/run
+```
+
+```powershell
+sbt app/run
+```
+
+### Fonctionnalités disponibles
+
+Le menu terminal permet donc de :
+
+- afficher les villes du graphe ;
+- afficher les trajets ;
+- afficher les voisins d'une ville ;
+- lancer un parcours DFS ;
+- lancer un parcours BFS ;
+- détecter la présence d'un cycle ;
+- calculer les plus courts chemins avec Dijkstra ;
+- ajouter ou supprimer un trajet pendant l'exécution ;
+- exporter le graphe au format GraphViz DOT.
+

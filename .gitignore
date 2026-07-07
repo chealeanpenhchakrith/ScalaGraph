@@ -19,3 +19,7 @@ Thumbs.db
 
 # Local planning notes
 PART2_IMPLEMENTATION_PLAN.md
+
+.coursier-cache/
+.coursier-config/
+.scala-cli/
