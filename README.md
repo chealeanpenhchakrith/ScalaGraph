@@ -1,192 +1,215 @@
-# Functional Programming in Scala 3 - Functional Graphs
+# Functional Graphs in Scala 3 & ZIO 2
 
-Welcome to the final project for your Functional Programming in Scala 3 class. This project is designed to assess your understanding and application of functional programming principles. The grading will be based on the proper behavior of the implementation, adherence to functional programming principles, test coverage, project organization and the quality and completeness of the documentation.
+A pure functional graph data structure library and interactive CLI application built with Scala 3, SBT, and ZIO 2. The project demonstrates advanced functional programming paradigms including immutable data structures, tail-recursive graph algorithms, implicit extensions, JSON serialization, and effectful terminal-based interfaces.
 
-**Target Skills: [C201], [C202]**
-
-**Project Deadline: Wednesday, 8 July 2026**
-
-**GitHub/GitLab Nickname: ```gmazelier```**
+---
 
 ## Project Overview
 
-You will design and implement a graph data structure library with various operations, integrate it into a ZIO 2 application and document your work comprehensively. The project will involve the following key components:
+This project is structured as a multi-project SBT build composed of two main components:
 
-1. **Graph Data Structure**
-2. **Graph Operations**
-3. **ZIO 2 Application Integration**
-4. **Comprehensive Documentation**
+1. **`core` (Pure Functional Core Library)**
+   - **Graph Structures**: Generic representation of graphs parameterized by vertex type `[V]`. It includes concrete implementations for both **Directed Graphs (Digraphs)** and **Undirected Graphs** with weighted edges.
+   - **Graph Operations**: Graph traversal and optimization algorithms including Depth-First Search (DFS), Breadth-First Search (BFS), Cycle Detection, and Dijkstra's Shortest Path algorithm.
+   - **JSON Serialization**: Encoders and decoders using `zio-json` to serialize and deserialize graph representations.
+   - **GraphViz DOT Export**: Visual representation utility using Scala 3 extension methods.
 
-## Detailed Instructions
+2. **`app` (Interactive CLI Application)**
+   - An interactive terminal application built on ZIO 2.
+   - Simulates a European railway network where vertices are cities and edge weights represent travel durations in hours.
+   - Integrates the `core` library using a ZIO `Ref` for functional state management.
 
-### 1. Graph Data Structure
+---
 
-#### Data Structure Design
+## Project Structure
 
-A [graph](https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/) is a collection of vertices (nodes) and edges (connections between nodes). A graph can be directed (edges have a direction) or undirected (edges have no direction). Graph can have weights (values) associated with edges, to represent the cost or distance between vertices.
-
-- **Task**: Design an interface to represent a graph, parameterized by type.
-- **Examples of Methods to Implement**:
-    - Get all vertices
-    - Get all edges
-    - Get neighbors of a given vertex
-    - Add an edge
-    - Remove an edge
-
-#### Implementations
-
-Different types of graphs include:
-
-1. **Directed Graph (Digraph)**: Edges have a direction, going from one vertex to another.
-1. **Undirected Graph**: Edges have no direction, connecting two vertices bidirectionally.
-1. **Weighted Edges**: To simplify the design of this project, edges will always have weights.
-
-
-- **Task**: Implement the defined interface for the following types of graphs:
-    - Directed Graph (Digraph)
-    - Undirected Graph
-
-#### JSON Encoding/Decoding
-
-JSON (JavaScript Object Notation) is a lightweight data interchange format. Encoding and decoding involve converting
-between graph objects and their JSON representations.
-
-- **Task**: Implement a way to encode and decode graphs from and to JSON.
-- **Hint**: Use the `zio-json` library for JSON handling.
-
-#### GraphViz Representation
-
-[GraphViz](https://graphviz.org) is a tool for visualizing graphs. Generating a GraphViz representation involves
-creating a textual description of the graph in the DOT language.
-
-- **Task**: Implement a way to generate a GraphViz representation of a graph.
-- **Hint**: Use **implicit extensions** and consider the `foldLeft` method in the Scala collections standard library.
-
-#### Testing
-
-Ensure the implemented data structures work as expected by writing unit tests.
-
-- **Task**: Implement unit tests to ensure the correctness of the above implementations.
-- **Hint**: Use ScalaTest [FlatSpec](https://www.scalatest.org/user_guide/selecting_a_style) style for writing unit tests.
-
-### 2. Graph Operations
-
-- **Hint**: Make the following implementation independent of the notion of graph from the previous section.
-
-#### Depth First Search (DFS)
-
-DFS is an algorithm for traversing or searching tree or graph data structures. It starts at a source vertex and explores
-as far as possible along each branch before backtracking.
-
-- **Task**: Implement and test DFS.
-- **Hint**: Provide a tail recursive solution.
-
-#### Breadth First Search (BFS)
-
-BFS is an algorithm for traversing or searching tree or graph data structures. It starts at a source vertex and explores
-all the neighbor vertices at the present depth before moving on to vertices at the next depth level.
-
-- **Task**: Implement and test BFS.
-- **Hint**: Provide a tail recursive solution.
-
-#### Cycle Detection
-
-Cycle detection in a graph is the process of finding a cycle (a path of edges and vertices wherein a vertex is reachable
-from itself).
-
-- **Task**: Use DFS to detect cycles in a graph.
-- **Hint**: Provide a tail recursive solution.
-
-#### Dijkstra's Algorithm
-
-Dijkstra's algorithm is used for finding the shortest path from a single source vertex to all other vertices in a
-weighted graph with non-negative weights.
-
-- **Task**: Implement and test Dijkstra's algorithm for shortest paths.
-- **Bonus**: For a tail recursive implementation.
-
-#### Testing
-
-Ensure the implemented operations work as expected by writing unit tests.
-
-- **Task**: Implement unit tests to ensure the correctness of the above implementations.
-- **Hint**: Use ScalaTest [FlatSpec](https://www.scalatest.org/user_guide/selecting_a_style) style for writing unit tests.
-
-### 3. ZIO 2 Application Integration
-
-#### Application Design
-
-[ZIO](https://zio.dev/) is a library for asynchronous and concurrent programming in Scala. It simplifies handling side effects in functional
-programming.
-
-- **Task**: Integrate the core library and operations into a terminal-based interactive ZIO 2 application.
-- **Hint**: Start with the [Getting Started with ZIO](https://zio.dev/overview/getting-started/) tutorial to learning how to create your first ZIO 2 application.
-- **Hint**: Use the previous work to ease graph construction.
-- **Hint**: Choose a scenario and a type for your nodes (you can create your own case classes).
-
-## Project Organization
-
-- **Use `sbt` subprojects**: Separate the core library from the ZIO application using [subprojects](https://www.scala-sbt.org/1.x/docs/Multi-Project.html#Build-wide+settings).
-- **Scala Worksheets**: Use Scala worksheets in addition to unit tests to experiment and validate implementations.
-- **Version Control**: Use Git for version control throughout the project. Regularly commit your changes and use meaningful commit messages.
-
-## Documentation
-
-### README Requirements
-
-Your README should be comprehensive and include:
-
-- **Project Overview**: Brief description of the project and its components.
-- **Instructions**: How to build, test and run the application.
-- **Design Decisions**: Explanation of key design decisions.
-- **Usage Examples**: Examples of how to use the application.
-- **Testing**: How to run the tests and an overview of the test coverage.
-
-## Grading Criteria
-
-- **Implementation Behavior**: Correct and expected functionality of the implemented features.
-- **Functional Programming Principles**: Adherence to functional programming paradigms.
-- **Test Coverage**: Comprehensive unit tests covering all implemented features.
-- **Project Organization**: Clear and logical project structure.
-- **Documentation Quality**: Completeness and clarity of the documentation.
-
-**Project Deadline: Wednesday, 8 July 2026**
-
-Good luck with your project! If you have any questions, please don't hesitate to ask.
-
-## Partie 3 - Application ZIO 2
-
-Le sous-projet `app` contient une application terminal interactive basée sur ZIO 2.
-Elle réutilise le sous-projet `core` pour manipuler un graphe orienté représentant un réseau ferroviaire européen. Les sommets sont des villes et les poids des arêtes représentent des durées approximatives en heures(h).
-
-### Lancer l'application
-
-Depuis la racine du projet :
-
-```powershell
-cd C:\Users\azoui\Documents\ScalaProject2\ScalaGraph
-chcp 65001
-$env:COURSIER_CACHE='C:\Users\azoui\Documents\ScalaProject2\ScalaGraph\.coursier-cache'
-$env:COURSIER_CONFIG_DIR='C:\Users\azoui\Documents\ScalaProject2\ScalaGraph\.coursier-config'
-$env:SCALA_CLI_CONFIG='C:\Users\azoui\Documents\ScalaProject2\ScalaGraph\.scala-cli\config.json'
-sbt --server --no-colors --supershell=false app/run
+```text
+Scala-Project/
+├── build.sbt                 # Multi-project build configuration
+├── project/
+│   └── build.properties      # SBT version properties
+├── core/                     # Core graph library
+│   └── src/
+│       ├── main/scala/graphs/
+│       │   ├── Graph.scala                 # Graph trait & Edge case class
+│       │   ├── DirectedGraph.scala         # Directed graph implementation
+│       │   ├── UndirectedGraph.scala       # Undirected graph implementation
+│       │   ├── GraphOperations.scala       # Tail-recursive algorithms
+│       │   └── GraphVizExtensions.scala    # DOT format export extensions
+│       └── test/scala/
+│           ├── DirectedGraphSpec.scala     # Directed graph & JSON tests
+│           ├── UndirectedGraphSpec.scala   # Undirected graph & JSON tests
+│           ├── GraphOperationsSpec.scala   # DFS, BFS, cycle, Dijkstra tests
+│           └── GraphVizSpec.scala          # DOT export tests
+└── app/                      # ZIO 2 interactive CLI app
+    └── src/
+        └── main/scala/app/
+            └── GraphConsoleApp.scala       # Application main runner & terminal UI
 ```
 
-```powershell
+---
+
+## Design Decisions
+
+### 1. Parametric Polymorphism `[V]`
+The graph interface (`Graph[V]`) and edge definition (`Edge[V]`) are parameterized by vertex type `[V]`. This allows developers to use any node identifier type (e.g., `String`, `Int`, or custom domain-specific case classes) without modifying the library code.
+
+### 2. Functional Purity & Immutability
+All core graph components are fully immutable. Operations such as `addEdge` and `removeEdge` return a *new* graph instance instead of mutating the current instance:
+```scala
+def addEdge(from: V, to: V, weight: Double): Graph[V]
+def removeEdge(from: V, to: V): Graph[V]
+```
+This guarantees thread safety, referential transparency, and prevents side effects.
+
+### 3. Decoupled Operations Architecture
+The graph traversal algorithms in `GraphOperations` are completely decoupled from the concrete `Graph` classes. Rather than taking a `Graph` instance as input, they accept neighbor lookup functions:
+```scala
+def dfs[V](start: V)(neighbors: V => Set[V]): List[V]
+def dijkstra[V](start: V)(neighbors: V => Set[(V, Double)]): Map[V, Double]
+```
+* **Rationale**: This separates structural representation from algorithm logic, fulfilling the Single Responsibility Principle. The algorithms can run on any structure that can supply a neighbor function, facilitating modular testing and high reusability.
+
+### 4. Tail-Recursive Graph Algorithms (`@tailrec`)
+To prevent stack overflow errors when running traversals on massive graphs, all graph algorithms are written with tail-recursive helper loops annotated with `@tailrec`:
+- `dfs` accumulates the traversal order in a list and processes nodes via a stack-like structure.
+- `bfs` processes nodes using a functional `Queue`.
+- `hasCycle` maintains a tracking state of `visiting` and `visited` sets to detect back-edges.
+- `dijkstra` tracks unvisited nodes using a priority list and updates shortest distances recursively.
+
+### 5. Type Safe Extensions
+Export to GraphViz DOT format is implemented as a Scala 3 extension method in `GraphVizExtensions`. It adds `.toDOT` dynamically to any `Graph[V]` instance without polluting the base trait's API definition.
+
+### 6. ZIO 2 Application State Management
+In `GraphConsoleApp`, state needs to be updated dynamically when the user adds or removes a railway track. To handle this functionally without using mutable `var` fields, the application wraps the graph state in a ZIO `Ref`:
+```scala
+graphRef <- Ref.make(initialGraph)
+...
+_ <- graphRef.update(_.addEdge(from, to, weight))
+```
+This ensures safe, concurrent, and functional state updates.
+
+---
+
+## Instructions
+
+### Prerequisites
+- [Java JDK 17 or higher](https://adoptium.net/) (Java 26 supported)
+- [SBT (Simple Build Tool)](https://www.scala-sbt.org/)
+
+### Build the Project
+Compile the core library and terminal application:
+```bash
+sbt compile
+```
+
+### Run the Tests
+Execute the ScalaTest suite across the codebase:
+```bash
+sbt test
+```
+
+### Run the Application
+Launch the interactive ZIO 2 CLI application:
+```bash
 sbt app/run
 ```
 
-### Fonctionnalités disponibles
+---
 
-Le menu terminal permet donc de :
+## Usage Examples
 
-- afficher les villes du graphe ;
-- afficher les trajets ;
-- afficher les voisins d'une ville ;
-- lancer un parcours DFS ;
-- lancer un parcours BFS ;
-- détecter la présence d'un cycle ;
-- calculer les plus courts chemins avec Dijkstra ;
-- ajouter ou supprimer un trajet pendant l'exécution ;
-- exporter le graphe au format GraphViz DOT.
+### 1. Library Usage (Programmatic)
 
+You can construct graphs, perform operations, serialize them to JSON, or export to GraphViz DOT programmatically:
+
+```scala
+import graphs.*
+import graphs.GraphOperations.*
+import graphs.GraphVizExtensions.*
+import zio.json.*
+
+// 1. Create a Directed Graph
+val routeMap = DirectedGraph.empty[String]
+  .addEdge("Paris", "Lyon", 2.0)
+  .addEdge("Lyon", "Geneve", 2.0)
+  .addEdge("Paris", "Lille", 1.0)
+
+// 2. Perform a DFS traversal
+val dfsOrder = dfs("Paris")(v => routeMap.neighbors(v).map(_.to))
+println(s"DFS Order: ${dfsOrder.mkString(" -> ")}") // Paris -> Lille -> Lyon -> Geneve
+
+// 3. Compute Shortest Path with Dijkstra
+val shortestTimes = dijkstra("Paris")(v => routeMap.neighbors(v).map(e => e.to -> e.weight))
+println(s"Shortest travel time to Geneve: ${shortestTimes.getOrElse("Geneve", Double.PositiveInfinity)} hours") // 4.0 h
+
+// 4. Serialize Graph to JSON
+val jsonString = routeMap.toJson
+println(jsonString)
+
+// 5. Convert Graph to GraphViz DOT Format
+val dotRepresentation = routeMap.toDOT
+println(dotRepresentation)
+```
+
+### 2. Interactive Console Application (CLI)
+
+When running `sbt app/run`, you will interact with the following CLI menu:
+
+```text
+Functional Graphs - application ZIO
+Scénario: réseau ferroviaire européen orienté
+Les poids représentent des durées approximatives en heures.
+
+
+1. Afficher les villes
+2. Afficher les trajets
+3. Afficher les voisins d'une ville
+4. Parcours DFS depuis une ville
+5. Parcours BFS depuis une ville
+6. Détecter un cycle
+7. Plus courts chemins avec Dijkstra
+8. Ajouter un trajet
+9. Supprimer un trajet
+10. Exporter en GraphViz DOT
+0. Quitter
+Choix: 
+```
+
+Example interactions:
+- **Option 1 (Afficher les villes)**: Lists all active railway stations (e.g., Paris, Lyon, Lille, etc.).
+- **Option 7 (Plus courts chemins avec Dijkstra)**: Enter `Paris` to see travel times to all reachable cities.
+- **Option 10 (Exporter en GraphViz DOT)**: Outputs the DOT representation of the current railway network, which can be visualized online (e.g., on [Edotor](https://edotor.net/) or [Graphviz Online](https://dreampuf.github.io/GraphvizOnline/)).
+
+---
+
+## Testing
+
+The project uses [ScalaTest](https://www.scalatest.org/) with the `FlatSpec` style and `Matchers` assertions to verify correctness.
+
+### Test Suites Included
+- **[DirectedGraphSpec](file:///Users/rithchea/Desktop/Vie/Efrei/Scala-Project/core/src/test/scala/DirectedGraphSpec.scala)**:
+  - Empty digraph initial behavior.
+  - Adding and removing directed edges (correctness of single-direction neighbors).
+  - JSON serialization and deserialization validation using `zio-json`.
+- **[UndirectedGraphSpec](file:///Users/rithchea/Desktop/Vie/Efrei/Scala-Project/core/src/test/scala/UndirectedGraphSpec.scala)**:
+  - Bidirectional edge creation on adding an edge.
+  - Bidirectional edge deletion on removing an edge.
+  - JSON serialization and deserialization validation.
+- **[GraphOperationsSpec](file:///Users/rithchea/Desktop/Vie/Efrei/Scala-Project/core/src/test/scala/GraphOperationsSpec.scala)**:
+  - DFS and BFS traversals (verifying levels, order, cycle-safety, and uniqueness).
+  - Cycle detection logic validation (verifying true/false for cyclic, acyclic, and disconnected graphs).
+  - Dijkstra shortest path validation (verifying path weighting, indirect paths preference, unreachable nodes, and negative edge weight rejection).
+- **[GraphVizSpec](file:///Users/rithchea/Desktop/Vie/Efrei/Scala-Project/core/src/test/scala/GraphVizSpec.scala)**:
+  - Correct formatting of directed graphs (`digraph`, `->`).
+  - Correct formatting and deduplication of undirected graphs (`graph`, `--`).
+
+### Running Tests
+To run all tests:
+```bash
+sbt test
+```
+To run tests only for the core module:
+```bash
+sbt core/test
+```
